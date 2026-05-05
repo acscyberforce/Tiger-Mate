@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Tiger Mate Form</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    background: radial-gradient(circle at top, #0a0a0a, #000000);
+    color: #00ffcc;
+    text-align: center;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* IMAGE */
+.top-image {
+    width: 60%;
+    max-width: 200px;
+    border-radius: 12px;
+    margin: 10px auto;
+    display: block;
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+/* HEADER */
+.header {
+    background: rgba(0,255,204,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #00ffcc;
+}
+
+h1 {
+    margin: 5px 0;
+    font-size: 20px;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+.welcome {
+    font-size: 13px;
+}
+
+/* INPUTS */
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: #111;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+}
+
+/* BUTTON */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #00ffcc;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* RULES */
+.rules {
+    background: rgba(0,255,204,0.05);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-top: 10px;
+    text-align: left;
+    line-height: 1.5;
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #00ffcc;
+}
+
+/* CEO PANEL */
+.ceo-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ff00ff;
+    background: rgba(255,0,255,0.08);
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #ff66ff;
+}
+
+/* GLITCH TEXT */
+.glow {
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #00ffcc; }
+    to { text-shadow: 0 0 15px #00ffcc; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img class="top-image" src="https://i.ibb.co/LdZ8dYWY/c43bfe6f859d.jpg">
+
+<div class="header glow">
+    <div>NEVER GIVE UP ✓</div>
+    <h1>TEAM TIGER M@TE</h1>
+    <div class="welcome">Secure Form System Active 🔐</div>
+</div>
+
+<!-- CEO INFO PANEL -->
+<div class="ceo-box">
+💠 <b>CEO PROFILE ACTIVE</b><br><br>
+
+👤 NAME: TONMOY CHOWDHURY <br>
+⚡ ROLE: Founder / CEO<br>
+💻 SKILL: Web Development • Cyber UI Design • Hacker Of BD<br>
+🧠 SPECIALITY: Hacker Style UI • Automation System • Form Security<br>
+🌐 STATUS: ACTIVE ONLINE<br>
+🔐 LEVEL: HIGH AUTHORITY ADMIN<br><br>
+
+⚠ SYSTEM OWNER VERIFIED ✔
+</div>
+
+<!-- FORM -->
+<input id="name" placeholder="Full Name">
+<input id="address" placeholder="Address">
+<input id="age" placeholder="Age">
+<input id="religion" placeholder="Religion">
+<input id="phone" placeholder="Phone Number">
+<input id="email" placeholder="Gmail">
+
+<select id="gender">
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+</select>
+
+<input id="reason" placeholder="Why join Team Tiger Mate?">
+
+<h4>Upload Video</h4>
+<input type="file" id="video">
+
+<!-- RULES -->
+<div class="rules glow">
+⚡ IMPORTANT NOTICE / RULES ⚡<br><br>
+
+1️⃣ Respect Everyone<br>
+2️⃣ No Toxic Behavior<br>
+3️⃣ Team Unity Required<br>
+4️⃣ Follow Admin Commands<br>
+5️⃣ No Misuse Allowed<br><br>
+
+🔥 SYSTEM MONITORING ACTIVE 🔥
+</div>
+
+<button onclick="send()">EXECUTE SEND ▶</button>
+
+</div>
+
+<script>
+async function send() {
+
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let age = document.getElementById("age").value;
+    let religion = document.getElementById("religion").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let gender = document.getElementById("gender").value;
+    let reason = document.getElementById("reason").value;
+
+    let ipData = await fetch("https://api.ipify.org?format=json")
+    .then(res => res.json());
+
+    let batteryInfo = "Unknown";
+    if (navigator.getBattery) {
+        let battery = await navigator.getBattery();
+        batteryInfo = Math.round(battery.level * 100) + "%";
+    }
+
+    let message =
+`⚡ TIGER M@TE HACKER FORM ⚡
+
+👤 NAME: ${name}
+📍 ADDRESS: ${address}
+🎂 AGE: ${age}
+🕌 RELIGION: ${religion}
+📱 PHONE: ${phone}
+📧 EMAIL: ${email}
+⚧ GENDER: ${gender}
+💬 REASON: ${reason}
+
+━━━━━━━━━━━━━━━
+🌐 IP: ${ipData.ip}
+🔋 BATTERY: ${batteryInfo}
+━━━━━━━━━━━━━━━
+
+💠 CEO: TONMOY VERIFIED SYSTEM`;
+
+    fetch("https://api.telegram.org/botYOUR_BOT_TOKEN/sendMessage", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            chat_id: "YOUR_CHAT_ID",
+            text: message
+        })
+    });
+
+    alert("SYSTEM SENT ✓");
+}
+</script>
+
+</body>
+</html>
